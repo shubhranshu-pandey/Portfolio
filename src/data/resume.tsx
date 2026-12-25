@@ -10,7 +10,7 @@ export const DATA = {
   description:
     "DevOps Engineer. I love building things and helping others.",
   summary:
-    "I’m an Associate Software Engineer at Mphasis in Bengaluru. I love learning new things, figuring out how they work and building something useful with what I learn. My favourite part of DevOps is finding a repetitive task and making it disappear with a few lines of code.",
+    "Software Engineer by profession, curious by default. I’m drawn to DevOps, reliability and automation. I enjoy learning by doing, exploring how systems work under the hood, and building things people actually find useful. A little obsessed with making things work better, even if it means spending three hours automating a five-minute task. No regrets.",
   avatarUrl: "/Photo w bg.png",
   skillGroups: [
     {
