@@ -1,0 +1,124 @@
+---
+title: "Linux Commands I Keep Coming Back To"
+publishedAt: "2026-12-25"
+summary: "My terminal notes, organised around the questions I ask when a service goes down, a disk fills up or a container keeps restarting."
+---
+
+My Linux notes started as three columns. Command, meaning, example. They worked well until I had five ways to check a server and no idea which one to try first.
+
+So here's the version I'd want open next to my terminal. Imagine an Nginx server in front of an app on port 8080. The page isn't loading. Where do I start?
+
+## Can I reach the app from the server?
+
+```bash
+hostnamectl
+ip addr
+ip route
+dig +short app.example.com
+curl -i --max-time 5 http://localhost:8080/
+ss -tulnp
+```
+
+I check the hostname first. Having multiple SSH tabs open makes this one worth the two seconds.
+
+If curl returns a 404, something answered over HTTP. If it says connection refused, I check whether anything is listening on 8080 and which address it's bound to. If the local app works but the public URL fails, I'd check Nginx and compare the DNS answer with the expected address.
+
+I used to forget what `ss -tulnp` meant. Reading the flags out loud helped. TCP, UDP, listening, numeric addresses and ports, process details. Some process names need elevated permissions to show up.
+
+## What happened around the time it broke?
+
+```bash
+systemctl status nginx
+journalctl -u nginx --since "15 minutes ago"
+tail -n 50 -f /var/log/nginx/error.log
+```
+
+That last command prints the latest 50 lines and waits for new ones. I leave it running, send one request from another terminal and watch what appears. Ctrl+C stops the follow.
+
+For a big log, I use `less app.log`. Type `/ERROR` to search, `n` for the next match and `q` to quit. When I need a count, I reach for a pipeline.
+
+```bash
+grep -in 'timeout' app.log | head -n 10
+grep -iv 'INFO' app.log | tail -n 20
+awk '{print $9}' /var/log/nginx/access.log | sort | uniq -c | sort -nr
+```
+
+The last line counts responses by status code in the usual Nginx combined log format. Check a sample line first if you've customised the format. I sort before `uniq -c` because it only groups adjacent matches.
+
+## Is the machine struggling?
+
+```bash
+uptime
+lscpu
+top
+free -h
+vmstat 2
+iostat -xz 1
+```
+
+A two-core machine can show a load average above two while CPU usage sits around 50%. Linux load includes tasks stuck in uninterruptible sleep, often waiting for I/O. I'd look at blocked tasks in the `b` column of subsequent `vmstat` samples and check device latency in `iostat` before blaming the CPU.
+
+For memory, I look at **available** in `free -h`. Linux can reuse much of the space it uses for cache. On some distributions, `iostat` comes with the optional sysstat package.
+
+## Where did the disk space go?
+
+```bash
+df -h
+df -i
+du -sh /var/log
+du -ah /var/log | sort -rh | head -n 10
+find /var/log -type f -name "*.log" -size +100M
+```
+
+My shortcut is **df for the filesystem, du for the directory**. I start broad and narrow the search to the busy directory. If there's space left but new files won't save, `df -i` tells me whether the filesystem has run out of inodes.
+
+## Why did it happen at exactly 2 AM?
+
+```bash
+crontab -l
+systemctl list-timers --all
+```
+
+I'd compare scheduled jobs with the timestamp in the logs. A backup starting at 2 AM is a useful lead if disk latency spikes at the same time. The first command only lists the current user's crontab. System jobs can also live in `/etc/crontab` or `/etc/cron.d/`.
+
+## What if the app runs in a container?
+
+For Docker, I include stopped containers. An app that exited a second after launch can disappear from the default listing.
+
+```bash
+docker ps -a
+docker logs --tail 50 app
+docker stats --no-stream
+```
+
+For Kubernetes, I check the current context and namespace before digging into a pod. Replace `demo` and `app-pod` with your own names.
+
+```bash
+kubectl config current-context
+kubectl get pods -n demo -o wide
+kubectl describe pod app-pod -n demo
+kubectl logs app-pod -n demo --previous
+```
+
+For a restarting container, `--previous` is the flag I want. The current logs might only show startup. The previous instance may have logged the reason it exited.
+
+## Two shortcuts I actually keep
+
+Instead of typing the username, server address and key path every time, I keep an entry like this in `~/.ssh/config`.
+
+```text
+Host myserver
+    HostName server.example.com
+    User ubuntu
+    IdentityFile ~/.ssh/myserver.key
+```
+
+Now I can use `ssh myserver` or `scp notes.txt myserver:~/`. The same shortcut works for both.
+
+The second one saves a grand total of four keystrokes. I put this in `~/.bashrc` and run `source ~/.bashrc` once in my current Bash session.
+
+```bash
+alias q='clear'
+```
+
+Yes, I made a shortcut for a five-letter command. Somehow that's the one I never forget.

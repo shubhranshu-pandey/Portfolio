@@ -1,0 +1,84 @@
+---
+title: "Git Rebase vs Merge vs Squash"
+publishedAt: "2026-12-25"
+summary: "Six commits, three called “fix CI”. What should land on main when the pull request is ready?"
+---
+
+Imagine a deployment fails five minutes after a pull request lands. You open the Git log and find six commits.
+
+```text
+Add a health endpoint
+Point the readiness probe at /health
+fix CI
+fix CI again
+Use the right port
+please work
+```
+
+I have a soft spot for that last commit. I also don't want to be the person figuring out what it did during a rollback.
+
+Here's how I'd handle this PR. First I'd decide which changes belong together. Then I'd decide how to bring them into `main`. Those are two separate decisions, which is why you can use all three techniques on one branch.
+
+## Squash the attempts, keep the decisions
+
+Suppose the endpoint works on its own. The probe depends on it, and the last four commits all correct the probe configuration. I'd keep **two commits**. That way I can revert the probe without removing a useful endpoint.
+
+On my own feature branch, with a clean working tree and exactly those six commits at the tip, I'd run this.
+
+```bash
+git rebase -i HEAD~6
+```
+
+The editor lists commits oldest first. Keeping the actual hashes Git supplies, I'd arrange the instructions like this.
+
+```text
+pick   a14b102 Add a health endpoint
+reword b25c203 Point the readiness probe at /health
+fixup  c36d304 fix CI
+fixup  d47e405 fix CI again
+fixup  e58f506 Use the right port
+fixup  f69a607 please work
+```
+
+Each `fixup` folds the change into the preceding kept commit and discards the extra message. I'd use the reword prompt to explain why the probe needs that port. If the messages contained useful context, I'd use `squash` instead of `fixup` and edit the combined message.
+
+If all six commits made sense only as one unit, the **Squash and merge** button on a pull request would be simpler. It puts one new commit on the base branch and leaves the feature branch untouched.
+
+## Rebase when the base has moved
+
+While I was fixing CI, someone changed the app's port on `main`. I want to test my two commits against that change before asking for review.
+
+```bash
+git fetch origin
+git rebase origin/main
+```
+
+Git replays my changes on the updated base. Replayed commits get new IDs. If Git stops at a conflict, I can inspect the current patch with `git rebase --show-current-patch`, resolve the file, stage it and run `git rebase --continue`. To go back to where I started this rebase, I can run `git rebase --abort`.
+
+Now I'd run the tests and check the actual diff. A conflict-free rebase won't tell me whether the probe points to the right port.
+
+```bash
+git log --oneline origin/main..HEAD
+git diff origin/main...HEAD
+```
+
+If I already pushed the old version of my own branch, I'd check for remote changes before using `git push --force-with-lease`. The lease checks the remote tip against an expected value. It can't tell me whether I've kept everyone's work.
+
+## Merge when the branch is shared
+
+If a teammate has already based work on my commits, I'd skip the history rewrite. From our feature branch I'd bring in the latest changes like this.
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+When both sides have new commits, a regular merge joins the two lines of development with a merge commit. If one tip is already an ancestor of the other, Git may simply advance the branch pointer. That's a fast-forward.
+
+At PR time, a merge commit also gives the integration a place in the log. To see those integrations without reading every intermediate change, try this on a repository that uses merge commits.
+
+```bash
+git log --first-parent --oneline main
+```
+
+That's the view I'd open after the failed deployment. If the new probe is the problem, I want to find the commit that introduced it, revert just that change and keep the endpoint. **What would I want to undo separately?** That's the question I ask before squashing anything.
