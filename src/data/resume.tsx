@@ -85,7 +85,7 @@ export const DATA = {
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
-    { href: "https://drive.google.com/file/d/1C3xHBi6U2XfJFpQxyFGQiZsZbW8SVHc2/view?usp=share_link", icon: FileTextIcon, label: "CV", target: "_blank" },
+    { href: "https://drive.google.com/file/d/1M9EHL_ThSu4ViJmP3J3HLwmS4ea9mBEl/view?usp=share_link", icon: FileTextIcon, label: "CV", target: "_blank" },
   ],
   contact: {
     email: "shubhranshu2192@gmail.com",
@@ -119,6 +119,18 @@ export const DATA = {
     {
       company: "Mphasis",
       href: "https://www.mphasis.com",
+      badges: ["Full-time"],
+      location: "Bengaluru, India",
+      title: "Associate Software Engineer - DevOps",
+      logoUrl: "/mphasislogo.png",
+      start: "Nov 2026",
+      end: "Present",
+      description:
+        "I joined Mphasis full-time in Bengaluru after my internship. My focus is on DevOps, particularly CI/CD, cloud infrastructure, and monitoring.",
+    },
+    {
+      company: "Mphasis",
+      href: "https://www.mphasis.com",
       badges: [],
       location: "Remote",
       title: "Associate Software Engineer Intern - DevOps",
@@ -128,6 +140,8 @@ export const DATA = {
       description:
         "Worked as a DevOps Intern at Mphasis, gaining hands-on experience in cloud infrastructure, CI/CD automation, and containerized deployments. Built and managed CI/CD pipelines using Azure DevOps to automate build and deployment workflows, deployed applications on Azure App Service, and worked with Docker for application containerization across environments. Trained and worked on industry-standard DevOps tools including Linux, Jenkins, Git, Terraform, Nagios, and SonarQube to improve deployment efficiency, monitoring, and system reliability while collaborating with development teams in agile workflows.",
     },
+  ],
+  freelance: [
     {
       company: "Outlier AI",
       href: "https://outlier.ai",
@@ -140,7 +154,6 @@ export const DATA = {
       description:
         "Assisted in training AI models by labelling, categorizing, and validating data. Contributed to improving AI accuracy through detailed analysis. Ensured high-quality data processing to enhance AI-driven decision-making.",
     },
-
   ],
   summerTraining: [
     {

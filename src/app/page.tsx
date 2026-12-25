@@ -55,32 +55,35 @@ export default function Page() {
               </Markdown>
             </BlurFade>
           </section>
-          <section id="work" className="transform-gpu">
-            <div className="flex min-h-0 flex-col gap-y-3">
-              <BlurFade delay={BLUR_FADE_DELAY * 5}>
-                <h2 className="text-xl font-bold">Work Experience</h2>
-              </BlurFade>
-              {/* 57,75 */}
-              {DATA.work.map((work, id) => (
-                <BlurFade
-                  key={work.company}
-                  delay={BLUR_FADE_DELAY * 6 + id * 0.05}
-                >
-                  <ResumeCard
-                    key={work.company}
-                    logoUrl={work.logoUrl}
-                    altText={work.company}
-                    title={work.company}
-                    subtitle={work.title}
-                    href={work.href}
-                    badges={work.badges}
-                    period={`${work.start} - ${work.end ?? "Present"}`}
-                    description={work.description}
-                  />
+          {[
+            { id: "work", heading: "Work Experience", entries: DATA.work },
+            { id: "freelance", heading: "Freelance", entries: DATA.freelance },
+          ].map(({ id, heading, entries }) => (
+            <section key={id} id={id} className="transform-gpu">
+              <div className="flex min-h-0 flex-col gap-y-3">
+                <BlurFade delay={BLUR_FADE_DELAY * 5}>
+                  <h2 className="text-xl font-bold">{heading}</h2>
                 </BlurFade>
-              ))}
-            </div>
-          </section>
+                {entries.map((work, index) => (
+                  <BlurFade
+                    key={`${work.company}-${work.start}`}
+                    delay={BLUR_FADE_DELAY * 6 + index * 0.05}
+                  >
+                    <ResumeCard
+                      logoUrl={work.logoUrl}
+                      altText={work.company}
+                      title={work.company}
+                      subtitle={work.title}
+                      href={work.href}
+                      badges={work.badges}
+                      period={`${work.start} - ${work.end}`}
+                      description={work.description}
+                    />
+                  </BlurFade>
+                ))}
+              </div>
+            </section>
+          ))}
           <section id="education" className="transform-gpu">
             <div className="flex min-h-0 flex-col gap-y-3">
               <BlurFade delay={BLUR_FADE_DELAY * 7}>
