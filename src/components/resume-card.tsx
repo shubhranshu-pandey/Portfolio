@@ -60,12 +60,12 @@ export const ResumeCard = ({
             <div className="flex items-center justify-between gap-x-2 text-base">
               <h3 className="inline-flex items-center justify-center font-semibold leading-none text-xs sm:text-sm">
                 {title}
-                {badges && (
-                  <span className="inline-flex gap-x-1">
+                {badges && badges.length > 0 && (
+                  <span className="ml-1.5 inline-flex gap-x-1">
                     {badges.map((badge, index) => (
                       <Badge
                         variant="secondary"
-                        className="align-middle text-xs"
+                        className="whitespace-nowrap rounded px-1.5 py-0 text-[10px] font-medium leading-4"
                         key={index}
                       >
                         {badge}

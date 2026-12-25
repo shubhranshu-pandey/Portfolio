@@ -119,7 +119,7 @@ export const DATA = {
     {
       company: "Mphasis",
       href: "https://www.mphasis.com",
-      badges: ["Full-time"],
+      badges: ["Fulltime"],
       location: "Bengaluru, India",
       title: "Associate Software Engineer - DevOps",
       logoUrl: "/mphasislogo.png",
@@ -181,6 +181,31 @@ export const DATA = {
 
   ],
   projects: [
+    {
+      title: "DigiChips",
+      href: "https://github.com/shubhranshu-pandey/Poker-DigiChips",
+      dates: "Nov 2025",
+      active: true,
+      description:
+        "I built DigiChips for poker nights without physical chips. Players join a room from their phones and see each bet, chip balance and pot update in real time. Socket.IO broadcasts changes to everyone at the table. Redis stores the room state and clears it when the last player leaves.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "Redis",
+        "Docker Compose",
+      ],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/shubhranshu-pandey/Poker-DigiChips",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/digichips.svg",
+    },
 
     {
       title: "Serverless QR Code Generator",
