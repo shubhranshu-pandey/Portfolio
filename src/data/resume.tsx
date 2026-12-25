@@ -10,7 +10,7 @@ export const DATA = {
   description:
     "DevOps Engineer. I love building things and helping others.",
   summary:
-    "I’m an Associate Software Engineer at Mphasis in Bengaluru. My favourite part of DevOps is figuring out why something broke, then automating the fix. That’s what got me wondering about DigiChips, my poker app. If a server goes down mid-hand, who remembers the pot?",
+    "I’m an Associate Software Engineer at Mphasis in Bengaluru. I love learning new things, figuring out how they work and building something useful with what I learn. My favourite part of DevOps is finding a repetitive task and making it disappear with a few lines of code.",
   avatarUrl: "/Photo w bg.png",
   skillGroups: [
     {
