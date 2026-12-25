@@ -137,21 +137,24 @@ export default function Page() {
               <BlurFade delay={BLUR_FADE_DELAY * 9}>
                 <h2 className="text-xl font-bold">Skills</h2>
               </BlurFade>
-              <div className="flex flex-wrap gap-1.5">
-                {DATA.skills.map((skill, id) => (
-                  <div
-                    key={skill}
-                    className="skill-entry"
-                    style={{ animationDelay: `${0.44 + id * 0.03}s` }}
-                  >
-                    <Badge
-                      className="transition-transform duration-200 hover:scale-105 cursor-default"
-                    >
-                      {skill}
-                    </Badge>
+              {DATA.skillGroups.map((group, index) => (
+                <div key={group.name} className="space-y-2">
+                  <h3 className="text-sm font-medium text-muted-foreground">{group.name}</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.skills.map((skill, id) => (
+                      <div
+                        key={skill}
+                        className="skill-entry"
+                        style={{ animationDelay: `${0.44 + index * 0.09 + id * 0.03}s` }}
+                      >
+                        <Badge className="transition-transform duration-200 hover:scale-105 cursor-default">
+                          {skill}
+                        </Badge>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </section>
           <section id="projects">
@@ -166,9 +169,7 @@ export default function Page() {
                       Check out my latest work
                     </h2>
                     <p className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                      I&apos;ve worked on a variety of projects, from simple
-                      websites to complex web applications. Here are a few of my
-                      favorites.
+                      Three apps I’ve built and a recovery test I’m planning for DigiChips.
                     </p>
                   </div>
                 </div>
@@ -187,8 +188,8 @@ export default function Page() {
                       dates={project.dates}
                       tags={project.technologies}
                       image={project.image}
-                      // video={project.video}
-                      links={project.links}
+                      planned={project.planned}
+                      architecture={project.architecture}
                     />
                   </BlurFade>
                 ))}

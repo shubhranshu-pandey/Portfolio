@@ -10,77 +10,33 @@ export const DATA = {
   description:
     "DevOps Engineer. I love building things and helping others.",
   summary:
-    "[At the start of my academic journey in Computer Science](/#education), I began building practical, [real-world projects with a strong focus on cloud and DevOps fundamentals](https://github.com/shubhranshu-pandey). I enjoy working with technologies like AWS, Azure, Docker, Linux, and CI/CD tools to design reliable and scalable systems. Through hands-on projects and formal training, I have developed a solid understanding of automation, serverless architecture, and infrastructure workflows. I am motivated by continuous learning and enjoy applying engineering principles to solve real problems efficiently.",
+    "I’m an Associate Software Engineer at Mphasis in Bengaluru. My favourite part of DevOps is figuring out why something broke, then automating the fix. That’s what got me wondering about DigiChips, my poker app. If a server goes down mid-hand, who remembers the pot?",
   avatarUrl: "/Photo w bg.png",
-  skills: [
-    // Cloud & Platforms
-    "AWS",
-    "Microsoft Azure",
-    "Azure DevOps",
-    // DevOps & Automation
-    "CI/CD",
-    "Jenkins",
-    "GitHub Actions",
-    "Ansible",
-    "Terraform",
-    "Infrastructure as Code (IaC)",
-    "DevSecOps",
-    "SonarQube",
-    // Monitoring & Observability
-    "Monitoring",
-    "Prometheus",
-    "Grafana",
-    "Alertmanager",
-    "Nagios",
-    "CloudWatch",
-    // Containers & Infrastructure
-    "Docker",
-    "Docker Compose",
-    "Kubernetes",
-    "Nginx",
-    "Reverse Proxy",
-    "Load Balancing",
-    "Auto Scaling",
-    "Serverless Architecture",
-    // AWS Services
-    "EC2",
-    "S3",
-    "AWS Lambda",
-    "CloudFormation",
-    "IAM",
-    "VPC",
-    "Route 53",
-    "API Gateway",
-    "ECR",
-    "ECS",
-    "CloudFront",
-    // Development
-    "Python",
-    "JavaScript",
-    "Node.js",
-    "Express.js",
-    "REST APIs",
-    "React",
-    "HTML",
-    "CSS",
-    "Bash",
-    "C++",
-    "C",
-    "Java",
-    // Databases
-    "PostgreSQL",
-    "MongoDB",
-    "SQLite",
-    // OS, Tools & Misc
-    "Linux",
-    "Ubuntu",
-    "Git",
-    "GitHub",
-    "DNS Management",
-    "VS Code",
-    "Postman",
-    "Jira",
-    "ChatGPT",
+  skillGroups: [
+    {
+      name: "Cloud",
+      skills: ["AWS", "Microsoft Azure", "EC2", "S3", "AWS Lambda", "IAM", "VPC", "Route 53", "API Gateway", "ECR", "ECS", "CloudFront", "Auto Scaling", "Serverless Architecture"],
+    },
+    {
+      name: "CI/CD & automation",
+      skills: ["CI/CD", "Azure DevOps", "Jenkins", "GitHub Actions", "Terraform", "CloudFormation", "Ansible", "Infrastructure as Code (IaC)", "DevSecOps", "SonarQube", "Git", "GitHub"],
+    },
+    {
+      name: "Containers & networking",
+      skills: ["Docker", "Docker Compose", "Kubernetes", "Nginx", "Reverse Proxy", "Load Balancing", "DNS Management"],
+    },
+    {
+      name: "Monitoring",
+      skills: ["Monitoring", "Prometheus", "Grafana", "Alertmanager", "Nagios", "CloudWatch"],
+    },
+    {
+      name: "Programming & databases",
+      skills: ["Python", "Bash", "JavaScript", "Node.js", "Express.js", "REST APIs", "React", "HTML", "CSS", "C++", "C", "Java", "PostgreSQL", "MongoDB", "SQLite"],
+    },
+    {
+      name: "Systems & tools",
+      skills: ["Linux", "Ubuntu", "VS Code", "Postman", "Jira", "ChatGPT"],
+    },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -185,161 +141,63 @@ export const DATA = {
       title: "DigiChips",
       href: "https://github.com/shubhranshu-pandey/Poker-DigiChips",
       dates: "Nov 2025",
-      active: true,
+      planned: false,
       description:
-        "I built DigiChips for poker nights without physical chips. Players join a room from their phones and see each bet, chip balance and pot update in real time. Socket.IO broadcasts changes to everyone at the table. Redis stores the room state and clears it when the last player leaves.",
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "Node.js",
-        "Express",
-        "Socket.IO",
-        "Redis",
-        "Docker Compose",
-      ],
-      links: [
-        {
-          type: "Source",
-          href: "https://github.com/shubhranshu-pandey/Poker-DigiChips",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+        "I built DigiChips for poker nights when nobody brings chips. Socket.IO keeps bets and balances in sync across phones. When the last player leaves, the server deletes the room from Redis.",
+      technologies: ["Next.js", "TypeScript", "Express", "Socket.IO", "Redis", "Docker Compose"],
       image: "/digichips.svg",
+      architecture: [
+        { label: "", name: "Next.js", detail: "Players join a room and place bets." },
+        { label: "Socket.IO", name: "Express server", detail: "Checks balances and broadcasts room updates." },
+        { label: "Read and write room state", name: "Redis", detail: "Stores players, balances and the pot. Empty rooms are deleted." },
+      ],
     },
-
     {
       title: "Serverless QR Code Generator",
       href: "https://github.com/shubhranshu-pandey/Serverless-QR-Code-generator",
       dates: "Jan 2025 - Apr 2025",
-      active: true,
+      planned: false,
       description:
-        "With the Serverless QR Code Generator, I built a lightweight cloud-based application that allows users to generate QR codes for URLs and store them efficiently. The project leverages a serverless architecture to ensure scalability, low operational overhead, and fast response times. It focuses on practical cloud deployment, API integration, and image handling, providing real-time feedback while demonstrating hands-on experience with AWS serverless services.",
-      technologies: [
-        "HTML",
-        "CSS",
-        "Python",
-        "AWS Lambda",
-        "S3",
-        "boto3",
-        "Docker",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://qr.shubhranshu.tech",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/shubhranshu-pandey/Serverless-QR-Code-generator",
-          icon: <Icons.github className="size-3" />,
-        }
-      ],
+        "Paste a URL and the browser displays a QR code. I used a Python function on AWS Lambda to generate the image and store it in S3, so there’s no web server to maintain.",
+      technologies: ["Python", "AWS Lambda", "S3", "boto3", "Docker"],
       image: "/qrcodegenerator.png",
-
-    },
-
-    {
-      title: "Lost and Found",
-      href: "#",
-      dates: "Jan 2025",
-      active: true,
-      description:
-        "Built with a structured backend and a responsive frontend, the application focuses on simplicity, usability, and data reliability. This project strengthened my understanding of full-stack development, backend API integration, and collaborative project structuring, while also providing hands-on experience in implementing role-based access (moderator login) and database management.",
-      technologies: [
-        "ReactJS",
-        "Node.Js",
-        "Express",
-        "JavaScript",
-        "SQLite",
-        "HTML",
-        "CSS",
+      architecture: [
+        { label: "", name: "Browser", detail: "A static page collects the URL." },
+        { label: "HTTP POST", name: "AWS Lambda", detail: "Python generates a QR code and returns the image URL after upload." },
+        { label: "Upload image", name: "Amazon S3", detail: "The browser loads the QR image directly from S3." },
       ],
-      links: [
-        {
-          type: "Website",
-          href: "#",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/shubhranshu-pandey/Lost-and-Found",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/LostandFound.png",
-
     },
-
     {
       title: "CipherSQLStudio",
-      href: "https://cipherschool.shubhranshu.tech",
+      href: "https://github.com/shubhranshu-pandey/CipherSQLStudio",
       dates: "Mar 2025 - Apr 2025",
-      active: true,
+      planned: false,
       description:
-        "CipherSQLStudio is a full-stack SQL learning platform that allows users to practice SQL through hands-on assignments with real-time query execution in a sandboxed PostgreSQL environment and AI-powered hints. It includes a Monaco-based SQL editor, difficulty-based challenges, progress tracking, secure JWT authentication, and a responsive interface. The platform is built using React, Vite, SCSS, Monaco Editor on the frontend and Node.js, Express, MongoDB Atlas, PostgreSQL (Docker), JWT, and Groq AI / Google Gemini on the backend, showcasing strong full-stack and database-driven application design.",
-      technologies: [
-        "ReactJS",
-        "Vite",
-        "SCSS",
-        "Monaco Editor",
-        "Node.js",
-        "Express",
-        "MongoDB Atlas",
-        "PostgreSQL (Docker)",
-        "JWT Auth",
-        "Groq AI",
-        "Docker"
-
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://cipherschool.shubhranshu.tech",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/shubhranshu-pandey/CipherSQLStudio",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
+        "I built a SQL practice app where learners can run queries, get hints and revisit past attempts. PostgreSQL runs the exercises while MongoDB stores assignments and progress.",
+      technologies: ["React", "Monaco Editor", "Express", "PostgreSQL", "MongoDB Atlas", "Docker"],
       image: "/CipherSchoolSQL.png",
-
+      architecture: [
+        { label: "", name: "React + Monaco", detail: "Learners open an assignment and write SQL." },
+        { label: "HTTP API", name: "Node.js + Express", detail: "Routes exercise queries and saves each attempt." },
+        { label: "Execute SQL", name: "PostgreSQL", detail: "Runs practice queries." },
+        { label: "Save progress", name: "MongoDB Atlas", detail: "Stores users, assignments and attempts." },
+      ],
     },
-
     {
-      title: "Movie Booking System",
-      href: "https://mbs.shubhranshu.tech",
-      dates: "Oct 2024 - Dec 2024",
-      active: true,
+      title: "Self-Healing Infrastructure",
+      href: undefined,
+      dates: "Planned",
+      planned: true,
       description:
-        "Movie Booking System is a full-stack web application inspired by platforms like BookMyShow, enabling users to browse movies, view cinemas and show timings, and book seats seamlessly. The system supports secure user authentication, real-time seat selection with live seat blocking, booking history, and cancellation features, along with an admin panel for managing movies, cinemas, screens, and shows. Built using the PERN stack (PostgreSQL, Express.js, React.js, Node.js), it integrates Sequelize ORM, JWT authentication, Socket.io for real-time updates, and Tailwind CSS for a responsive and intuitive user experience, demonstrating strong full-stack architecture and real-time application design.",
-      technologies: [
-        "ReactJS",
-        "Node.js",
-        "PostgreSQL",
-        "Express.js",
-        "Socket.io",
-        "JWT",
-        "Docker",
-        "GitHub",
+        "I plan to run DigiChips on Kubernetes and test what happens when a container hangs or a pod disappears. I’ll measure how long recovery takes and check whether players can rejoin with their balances intact.",
+      technologies: ["Kubernetes", "Docker", "Terraform", "Prometheus", "Grafana", "Alertmanager"],
+      image: "/digichips-recovery.svg",
+      architecture: [
+        { label: "", name: "DigiChips on Kubernetes", detail: "Use Terraform to provision the environment, then deploy the app and configure health probes." },
+        { label: "Simulate a failure", name: "Recovery tests", detail: "Hang a container to test liveness restarts. Delete a pod to test replacement by the Deployment." },
+        { label: "Collect metrics", name: "Prometheus", detail: "Chart recovery time in Grafana and route alerts through Alertmanager." },
+        { label: "Check sessions", name: "Player reconnect test", detail: "Compare balances in Redis before and after reconnecting." },
       ],
-      links: [
-        {
-          type: "Website",
-          href: "https://mbs.shubhranshu.tech",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/shubhranshu-pandey/Movie-Booking-System",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "/MovieBookingSystem.png",
-
     },
   ],
-
 } as const;
