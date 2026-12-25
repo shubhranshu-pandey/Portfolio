@@ -55,9 +55,6 @@ export const TracingBeam = ({
         "relative mx-auto h-full w-full max-w-4xl px-4 sm:px-6 md:px-8 lg:px-12",
         className
       )}
-      style={{
-        willChange: "transform",
-      }}
     >
       <div className="absolute top-3 -left-1 sm:-left-2 md:-left-4 lg:-left-20">
         <motion.div
@@ -96,9 +93,6 @@ export const TracingBeam = ({
           height={svgHeight}
           className="ml-3 sm:ml-4 block"
           aria-hidden="true"
-          style={{
-            willChange: "transform",
-          }}
         >
           <motion.path
             d={`M 1 0V -36 l 18 24 V ${svgHeight * 0.8} l -18 24V ${svgHeight}`}
@@ -141,9 +135,6 @@ export const TracingBeam = ({
       <div 
         ref={contentRef} 
         className="w-full"
-        style={{
-          willChange: "transform",
-        }}
       >
         {children}
       </div>

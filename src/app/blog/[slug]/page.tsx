@@ -1,3 +1,4 @@
+import { BlogBackLink } from "@/components/blog-back-link";
 import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
@@ -65,6 +66,7 @@ export default async function Blog({
 
   return (
     <section id="blog">
+      <BlogBackLink toBlog />
       <script
         type="application/ld+json"
         suppressHydrationWarning

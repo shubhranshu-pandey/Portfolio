@@ -20,7 +20,7 @@ export default function Page() {
       <BackgroundBeams className="opacity-30" />
       <TracingBeam>
         <main className="flex flex-col min-h-[100dvh] space-y-10 relative z-10">
-          <section id="hero" className="transform-gpu">
+          <section id="hero">
             <div className="mx-auto w-full max-w-2xl space-y-8">
               <div className="gap-2 flex justify-between">
                 <div className="flex-col flex flex-1 space-y-1.5">
@@ -45,7 +45,7 @@ export default function Page() {
               </div>
             </div>
           </section>
-          <section id="about" className="transform-gpu">
+          <section id="about">
             <BlurFade delay={BLUR_FADE_DELAY * 3}>
               <h2 className="text-xl font-bold">About</h2>
             </BlurFade>
@@ -59,7 +59,7 @@ export default function Page() {
             { id: "work", heading: "Work Experience", entries: DATA.work },
             { id: "freelance", heading: "Freelance", entries: DATA.freelance },
           ].map(({ id, heading, entries }) => (
-            <section key={id} id={id} className="transform-gpu">
+            <section key={id} id={id}>
               <div className="flex min-h-0 flex-col gap-y-3">
                 <BlurFade delay={BLUR_FADE_DELAY * 5}>
                   <h2 className="text-xl font-bold">{heading}</h2>
@@ -84,7 +84,7 @@ export default function Page() {
               </div>
             </section>
           ))}
-          <section id="education" className="transform-gpu">
+          <section id="education">
             <div className="flex min-h-0 flex-col gap-y-3">
               <BlurFade delay={BLUR_FADE_DELAY * 7}>
                 <h2 className="text-xl font-bold">Education</h2>
@@ -107,7 +107,7 @@ export default function Page() {
               ))}
             </div>
           </section>
-          <section id="summer-training" className="transform-gpu">
+          <section id="summer-training">
             <div className="flex min-h-0 flex-col gap-y-3">
               <BlurFade delay={BLUR_FADE_DELAY * 7.5}>
                 <h2 className="text-xl font-bold">Summer Training</h2>
@@ -132,26 +132,29 @@ export default function Page() {
               ))}
             </div>
           </section>
-          <section id="skills" className="transform-gpu">
+          <section id="skills">
             <div className="flex min-h-0 flex-col gap-y-3">
               <BlurFade delay={BLUR_FADE_DELAY * 9}>
                 <h2 className="text-xl font-bold">Skills</h2>
               </BlurFade>
               <div className="flex flex-wrap gap-1.5">
                 {DATA.skills.map((skill, id) => (
-                  <BlurFade key={skill} delay={BLUR_FADE_DELAY * 10 + id * 0.03}>
+                  <div
+                    key={skill}
+                    className="skill-entry"
+                    style={{ animationDelay: `${0.44 + id * 0.03}s` }}
+                  >
                     <Badge
-                      key={skill}
                       className="transition-transform duration-200 hover:scale-105 cursor-default"
                     >
                       {skill}
                     </Badge>
-                  </BlurFade>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
-          <section id="projects" className="transform-gpu">
+          <section id="projects">
             <div className="space-y-12 w-full py-12">
               <BlurFade delay={BLUR_FADE_DELAY * 11}>
                 <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -236,7 +239,7 @@ export default function Page() {
               </BlurFade>
             </div>
           </section> */}
-          <section id="contact" className="transform-gpu">
+          <section id="contact">
             <div className="grid items-center justify-center gap-4 px-4 text-center md:px-6 w-full py-12">
               <BlurFade delay={BLUR_FADE_DELAY * 16}>
                 <div className="space-y-3">
